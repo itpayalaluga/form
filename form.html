@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 {
+            margin-top: 0;
+            color: #111827;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #2563eb;
+            ring: 2px solid #bfdbfe;
+        }
+        .error-message {
+            color: #dc2626;
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        input[type="submit"] {
+            width: 100%;
+            background-color: #2563eb;
+            color: white;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        input[type="submit"]:hover {
+            background-color: #1d4ed8;
+        }
+        .success-content {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.5s ease-out;
+        }
+        .monkey-animation {
+            width: 150px;
+            height: 150px;
+            display: inline-block;
+            animation: bounce-dance 0.6s infinite alternate;
+        }
+        @keyframes bounce-dance {
+            from { transform: translateY(0) rotate(-10deg); }
+            to { transform: translateY(-20px) rotate(10deg); }
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+    <script>
+        function validateForm() {
+            const name = document.getElementById("name");
+            const email = document.getElementById("email");
+            const nameError = document.getElementById("nameError");
+            const emailError = document.getElementById("emailError");
+            let isValid = true;
+
+            nameError.style.display = "none";
+            emailError.style.display = "none";
+
+            if (name.value.trim() === "") {
+                nameError.style.display = "block";
+                isValid = false;
+            }
+
+            if (email.value.trim() === "") {
+                emailError.style.display = "block";
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Hide the form and header
+                document.getElementById("contactForm").style.display = "none";
+                document.getElementById("formHeader").style.display = "none";
+                
+                // Show the success animation
+                document.getElementById("successMessage").style.display = "block";
+            }
+            return false; // Prevent actual page reload to show animation
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2 id="formHeader">Contact Us</h2>
+        <form id="contactForm" onsubmit="return validateForm()">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" placeholder="Enter your name">
+                <div id="nameError" class="error-message">Name is required</div>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="text" id="email" placeholder="Enter your email">
+                <div id="emailError" class="error-message">Email is required</div>
+            </div>
+            <input type="submit" value="Submit">
+        </form>
+
+        <div id="successMessage" class="success-content">
+            <div class="monkey-animation">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Ears -->
+                    <circle cx="28" cy="42" r="9" fill="#8B4513" />
+                    <circle cx="28" cy="42" r="5" fill="#DEB887" />
+                    <circle cx="72" cy="42" r="9" fill="#8B4513" />
+                    <circle cx="72" cy="42" r="5" fill="#DEB887" />
+
+                    <!-- Body/T-Shirt -->
+                    <path d="M32,68 L68,68 L82,98 L18,98 Z" fill="#2563eb" />
+                    <text x="50" y="88" font-size="6.5" fill="white" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="bold">NSCET IT</text>
+
+                    <!-- Arms -->
+                    <path d="M32,75 Q22,80 20,90" stroke="#8B4513" stroke-width="4" fill="none" stroke-linecap="round" />
+                    <path d="M68,75 Q78,80 80,90" stroke="#8B4513" stroke-width="4" fill="none" stroke-linecap="round" />
+
+                    <!-- Head & Face -->
+                    <circle cx="50" cy="42" r="22" fill="#8B4513" />
+                    <ellipse cx="50" cy="50" rx="17" ry="13" fill="#DEB887" />
+
+                    <!-- Eyes -->
+                    <circle cx="43" cy="38" r="3.5" fill="white" />
+                    <circle cx="43" cy="38" r="1.5" fill="black" />
+                    <circle cx="57" cy="38" r="3.5" fill="white" />
+                    <circle cx="57" cy="38" r="1.5" fill="black" />
+
+                    <!-- IT Glasses -->
+                    <rect x="35" y="34" width="15" height="10" rx="2" fill="none" stroke="#111827" stroke-width="1.2"/>
+                    <rect x="50" y="34" width="15" height="10" rx="2" fill="none" stroke="#111827" stroke-width="1.2"/>
+                    <line x1="49" y1="39" x2="51" y2="39" stroke="#111827" stroke-width="1.2" />
+
+                    <!-- Nose & Mouth -->
+                    <circle cx="50" cy="48" r="1.5" fill="#5D2E0C" />
+                    <path d="M45,54 Q50,59 55,54" fill="none" stroke="#111827" stroke-width="1.2" stroke-linecap="round" />
+                </svg>
+            </div>
+            <h3>Success!</h3>
+            <p>The monkey has submitted the form.</p>
+        </div>
+    </div>
+</body>
+</html>
